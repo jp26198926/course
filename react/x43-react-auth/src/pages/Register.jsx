@@ -5,6 +5,8 @@ import {
   useNavigation,
 } from "react-router";
 
+import { API_URL } from "../constants/settings";
+
 // Register only creates the account. It does NOT log the user in.
 export const registerAction = async ({ request }) => {
   const formData = await request.formData();
@@ -12,7 +14,14 @@ export const registerAction = async ({ request }) => {
   const email = formData.get("email");
   const password = formData.get("password");
 
-  const response = await fetch("/api/auth/register", {
+  // const response = await fetch("/api/auth/register", {
+  //   method: "POST",
+  //   headers: { "Content-Type": "application/json" },
+  //   credentials: "include",
+  //   body: JSON.stringify({ name, email, password }),
+  // });
+
+  const response = await fetch(`${API_URL}/api/auth/register`, {
     method: "POST",
     headers: { "Content-Type": "application/json" },
     credentials: "include",

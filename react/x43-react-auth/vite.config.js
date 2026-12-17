@@ -5,9 +5,9 @@ import { defineConfig } from "vite";
 // That is why httpOnly cookies work without extra CORS / credentials setup.
 export default defineConfig({
   plugins: [react()],
-  server: {
-    proxy: {
-      "/api": "http://localhost:5000",
-    },
-  },
+  // server: {
+  //   proxy: {
+  //     "/api": "http://localhost:5000",
+  //   },
+  // },
 });

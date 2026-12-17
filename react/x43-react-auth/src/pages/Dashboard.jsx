@@ -5,10 +5,16 @@ import {
 } from "react-router";
 import { useAuth } from "../contexts/AuthContext";
 
+import { API_URL } from "../constants/settings";
+
 // Data-mode loader: the cookie is sent automatically (credentials: "include").
 // If the API rejects us, send the user to /login.
 export const dashboardLoader = async () => {
-  const response = await fetch("/api/demo/protected", {
+    
+  // const response = await fetch("/api/demo/protected", {
+  //   credentials: "include",
+  // });
+  const response = await fetch(`${API_URL}/api/demo/protected`, {
     credentials: "include",
   });
 

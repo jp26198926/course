@@ -8,6 +8,8 @@ import {
 } from "react-router";
 import { useAuth } from "../contexts/AuthContext";
 
+import { API_URL } from "../constants/settings";
+
 // React Router action: runs on <Form method="post"> submit.
 // Cookies are set by the server; we only return the user for the UI.
 export const loginAction = async ({ request }) => {
@@ -15,7 +17,13 @@ export const loginAction = async ({ request }) => {
   const email = formData.get("email");
   const password = formData.get("password");
 
-  const response = await fetch("/api/auth/login", {
+  // const response = await fetch("/api/auth/login", {
+  //   method: "POST",
+  //   headers: { "Content-Type": "application/json" },
+  //   credentials: "include",
+  //   body: JSON.stringify({ email, password }),
+  // });
+  const response = await fetch(`${API_URL}/api/auth/login`, {
     method: "POST",
     headers: { "Content-Type": "application/json" },
     credentials: "include",
