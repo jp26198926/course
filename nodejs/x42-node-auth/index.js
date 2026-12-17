@@ -15,7 +15,28 @@ const app = express();
 
 // Security basics (see demo 40-node-security)
 app.use(helmet());
-app.use(cors());
+
+// Web browsers need a concrete origin + credentials (httpOnly cookies).
+// Mobile apps use Authorization: Bearer and ignore CORS entirely.
+const allowedOrigins = (process.env.CLIENT_URL || "http://localhost:5175")
+  .split(",")
+  .map((s) => s.trim())
+  .filter(Boolean);
+
+app.use(
+  cors({
+    origin: (origin, callback) => {
+      // No Origin header → mobile / curl / same-origin: allow (no CORS header needed).
+      // Browser cross-origin → must be on the whitelist (never '*').
+      if (!origin || allowedOrigins.includes(origin)) {
+        callback(null, true);
+      } else {
+        callback(null, false);
+      }
+    },
+    credentials: true,
+  })
+);
 app.use(express.json());
 app.use(cookieParser());
 
